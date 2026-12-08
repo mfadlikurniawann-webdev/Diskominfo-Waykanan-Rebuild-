@@ -16,21 +16,19 @@ export default function Officials({ officials }: { officials: Official[] }) {
                 {officials.length === 0 ? (
                     <EmptyState title="Data pimpinan belum diisi" />
                 ) : (
-                    <ol className="space-y-10">
-                        {officials.map((official, index) => (
+                    <ol className="space-y-5">
+                        {officials.map((official) => (
                             <li key={official.id}>
-                                <article
-                                    className={`grid gap-6 sm:grid-cols-[9rem_1fr] ${index === 0 ? 'border-t-4 border-ink pt-6' : 'border-t border-line pt-8'}`}
-                                >
+                                <article className="card grid gap-6 p-6 sm:grid-cols-[9rem_1fr] md:p-8">
                                     {official.photo_path ? (
                                         <img
                                             src={storageUrl(official.photo_path)}
                                             alt={`Foto ${official.name}`}
-                                            className="aspect-[3/4] w-32 border border-line object-cover sm:w-36"
+                                            className="aspect-[3/4] w-32 rounded-lg object-cover sm:w-36"
                                         />
                                     ) : (
                                         <div
-                                            className="grid aspect-[3/4] w-32 place-items-center border border-dashed border-line bg-surface px-3 text-center text-xs text-faint sm:w-36"
+                                            className="grid aspect-[3/4] w-32 place-items-center rounded-lg bg-brand-tint px-3 text-center text-xs text-brand-dark sm:w-36"
                                             aria-hidden="true"
                                         >
                                             Foto belum tersedia

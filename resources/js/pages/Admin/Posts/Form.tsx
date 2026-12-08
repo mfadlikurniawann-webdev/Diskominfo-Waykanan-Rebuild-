@@ -87,7 +87,7 @@ export default function PostForm({ categories, post }: Props) {
                         </div>
 
                         <aside className="space-y-6 xl:sticky xl:top-6 xl:self-start">
-                            <div className="space-y-5 border border-line bg-surface p-5">
+                            <div className="space-y-5 card p-5">
                                 <ChoiceField
                                     name="status"
                                     legend="Status"
@@ -130,7 +130,7 @@ export default function PostForm({ categories, post }: Props) {
                                 </SubmitButton>
                             </div>
 
-                            <div className="space-y-5 border border-line bg-surface p-5">
+                            <div className="space-y-5 card p-5">
                                 {post?.cover_path && (
                                     <div>
                                         <img

@@ -116,7 +116,7 @@ export default function RequestCreate({ response_days }: { response_days: number
                         </Form>
 
                         <aside className="space-y-8 text-sm leading-relaxed">
-                            <section aria-labelledby="setelah-kirim" className="border-t-4 border-ink bg-surface p-5">
+                            <section aria-labelledby="setelah-kirim" className="card p-5">
                                 <h2 id="setelah-kirim" className="text-base font-bold">
                                     Setelah formulir terkirim
                                 </h2>
@@ -148,7 +148,7 @@ function Submitted({ ticket, email, dueAt }: { ticket: string; email: string; du
 
     return (
         <section aria-labelledby="terkirim" className="max-w-2xl">
-            <div className="border-4 border-ok bg-surface p-6 md:p-8" role="status">
+            <div className="card border-2 border-ok p-6 md:p-8" role="status">
                 <p className="flex items-center gap-2 font-semibold text-ok">
                     <Icon name="check" className="size-5" />
                     Permohonan terkirim

@@ -70,7 +70,7 @@ export default function PpidIndex({ intro_html, documents }: { intro_html: strin
                 </div>
 
                 <aside className="space-y-8">
-                    <section aria-labelledby="batas-waktu" className="border-t-4 border-ink bg-surface p-5">
+                    <section aria-labelledby="batas-waktu" className="card p-5">
                         <h2 id="batas-waktu" className="font-bold">
                             Batas waktu menurut undang-undang
                         </h2>

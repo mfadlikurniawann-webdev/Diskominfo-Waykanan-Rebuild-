@@ -22,7 +22,7 @@ export default function GalleryIndex({ items }: { items: Paginator<GalleryItem> 
             ) : (
                 <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     {items.data.map((item) => (
-                        <li key={item.id} className="border border-line bg-surface">
+                        <li key={item.id} className="card overflow-hidden">
                             <Link href={`/admin/galeri/${item.id}/edit`} className="group block">
                                 <img
                                     src={

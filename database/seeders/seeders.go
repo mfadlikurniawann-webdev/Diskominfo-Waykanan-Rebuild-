@@ -9,4 +9,5 @@ var All = []laravel.Seeder{
 	{Name: "pages", Run: pages, WithoutEvents: true},
 	{Name: "officials", Run: officials, WithoutEvents: true},
 	{Name: "posts", Run: posts, WithoutEvents: true},
+	{Name: "gallery", Run: gallery, WithoutEvents: true},
 }

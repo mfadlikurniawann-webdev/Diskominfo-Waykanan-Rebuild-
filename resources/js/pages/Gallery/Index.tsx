@@ -26,7 +26,7 @@ export default function GalleryIndex({ items, filters }: Props) {
                 crumbs={[{ label: 'Galeri' }]}
             >
                 <nav aria-label="Jenis galeri" className="mt-6">
-                    <ul className="flex gap-1 border-b border-line">
+                    <ul className="inline-flex gap-1 rounded-full border border-line bg-surface p-1">
                         {tabs.map((tab) => {
                             const active = (filters.jenis ?? '') === tab.value;
                             return (
@@ -34,10 +34,8 @@ export default function GalleryIndex({ items, filters }: Props) {
                                     <Link
                                         href={tab.value ? `/galeri?jenis=${tab.value}` : '/galeri'}
                                         aria-current={active ? 'page' : undefined}
-                                        className={`-mb-px block border-b-[3px] px-4 py-2 ${
-                                            active
-                                                ? 'border-gold font-semibold'
-                                                : 'border-transparent text-muted hover:text-ink'
+                                        className={`block rounded-full px-4 py-2 text-sm font-semibold no-underline ${
+                                            active ? 'bg-brand text-white' : 'text-muted hover:text-ink'
                                         }`}
                                     >
                                         {tab.label}

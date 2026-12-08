@@ -24,7 +24,7 @@ export default function Awards({ awards }: { awards: Award[] }) {
                             <section
                                 key={year}
                                 aria-labelledby={`tahun-${year}`}
-                                className="grid gap-4 border-t-2 border-ink pt-4 sm:grid-cols-[6rem_1fr]"
+                                className="card grid gap-4 p-6 sm:grid-cols-[6rem_1fr]"
                             >
                                 <h2 id={`tahun-${year}`} className="tabular text-2xl font-bold">
                                     {year}

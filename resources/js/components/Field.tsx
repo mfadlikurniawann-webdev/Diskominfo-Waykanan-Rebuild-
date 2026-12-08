@@ -91,7 +91,12 @@ export function ErrorSummary() {
     };
 
     return (
-        <div ref={ref} tabIndex={-1} role="alert" className="border-4 border-danger bg-surface p-5">
+        <div
+            ref={ref}
+            tabIndex={-1}
+            role="alert"
+            className="rounded-xl border-2 border-danger bg-surface p-5 shadow-soft"
+        >
             <p className="text-lg font-bold">Ada {errors.length} isian yang perlu diperbaiki</p>
             <ul className="mt-2 space-y-1 text-sm">
                 {sorted.map(([field, message]) => (

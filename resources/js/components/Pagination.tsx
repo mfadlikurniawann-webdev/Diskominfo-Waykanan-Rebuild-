@@ -15,7 +15,7 @@ export default function Pagination({ links }: { links: PaginationLink[] }) {
             {links.map((link, index) => {
                 const text = label(link, index, links.length);
                 const edge = index === 0 || index === links.length - 1;
-                const base = `tabular inline-flex min-w-10 items-center justify-center px-3 py-2 ${edge ? 'font-semibold' : ''}`;
+                const base = `tabular inline-flex h-10 min-w-10 items-center justify-center rounded-full px-3.5 ${edge ? 'font-semibold' : ''}`;
 
                 if (!link.url) {
                     return (
@@ -31,8 +31,10 @@ export default function Pagination({ links }: { links: PaginationLink[] }) {
                         href={link.url}
                         preserveScroll={false}
                         aria-current={link.active ? 'page' : undefined}
-                        className={`${base} rounded-sm no-underline ${
-                            link.active ? 'bg-ink text-white' : 'text-brand underline hover:bg-brand-tint'
+                        className={`${base} no-underline ${
+                            link.active
+                                ? 'bg-brand text-white'
+                                : 'border border-line bg-surface text-ink-2 hover:border-brand hover:text-brand-dark'
                         }`}
                     >
                         {text}

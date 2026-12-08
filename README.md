@@ -22,12 +22,14 @@ Hasil pemeriksaan situs lama (Next.js di balik WAF SafeLine) pada 8 Desember 202
 
 ## Arah desain
 
-Situs pemerintah harus terlihat bisa dipercaya dan cepat dipakai, bukan seperti templat. Karena itu:
+Situs pemerintah harus terlihat bisa dipercaya dan cepat dipakai, bukan seperti templat. Gaya visualnya mengikuti situs layanan modern (navigasi pil melayang, judul besar dua warna, kartu bersudut lembut, panel gelap), tetapi semua unsurnya diturunkan dari identitas dinas sendiri:
 
-- **Tugas lebih dulu.** Beranda dibuka dengan pencarian dan lima keperluan paling sering (minta informasi, unduh dokumen, cek status, aduan LAPOR!, survei kepuasan), baru kemudian berita.
+- **Logo asli tetap dipakai** (`public/images/logo*.png`, juga favicon dan gambar bagikan). Palet warna diambil langsung dari logo: biru `#006db1` dan cyan `#00ade6` untuk antarmuka, merah `#8f181b` dan kuning `#edbc1b` hanya sebagai aksen kecil, seperti di logonya.
+- **Motif blok bertangga** dari logo (`Blocks.tsx`) dipakai sebagai hiasan di beranda, kartu layanan, panel PPID, dan gambar pengganti berita tanpa foto. Tidak ada ilustrasi stok.
+- **Media asli dari situs lama**: foto sampul delapan berita, dua foto galeri, dan logo tautan layanan (SP4N-LAPOR!, SiCantik, SIPD, KPK WBS, OSS) ikut dibawa. Foto berita dan galeri dimasukkan lewat seeder (`database/seeders/media`).
+- **Tugas lebih dulu.** Beranda dibuka dengan pencarian dan pintasan, lalu kartu layanan (permohonan informasi paling menonjol), baru berita.
 - **Tanda situs resmi** di bagian paling atas, dengan penjelasan cara memastikan domain `.go.id`.
-- **Tipografi editorial**: Public Sans untuk antarmuka, Source Serif 4 untuk judul dan isi berita. Warna biru tinta, kertas hangat, dan emas. Pemisah memakai garis, bukan bayangan dan gradasi.
-- **Motif tapis pucuk rebung** Lampung sebagai pita tipis di kaki halaman dan halaman masuk admin.
+- **Tipografi**: Plus Jakarta Sans, judul besar dengan klausa kedua berwarna lebih pucat atau gradasi biru-cyan. Animasi muncul-saat-digulir hanya aktif di peramban yang mendukung dan dimatikan bila pengguna memilih gerak dikurangi.
 - **Aksesibilitas**: tautan lompat ke isi, cincin fokus kuning yang jelas, label pada setiap isian, ringkasan kesalahan yang menunjuk ke isian, teks alternatif wajib untuk foto galeri, video YouTube baru dimuat setelah diklik (tanpa cookie pihak ketiga sebelumnya).
 - **Data pribadi**: formulir PPID tidak meminta NIK atau foto KTP. Status permohonan hanya bisa dicek dengan nomor tiket dan email yang cocok.
 
@@ -91,7 +93,9 @@ Isi awal (seeder) diambil dari situs lama dan sumber publik. Beberapa bagian per
 - **Nama resmi dinas**: situs lama masih memakai "Informatika dan Statistik", sedangkan berita terbaru memakai "Informatika dan Persandian". Situs ini memakai yang terakhir.
 - **Pejabat**: data Kepala Dinas diambil dari profil di situs lama. Nama Sekretaris dan Kabid TIK diambil dari pemberitaan; pastikan masih menjabat.
 - **Jam layanan dan WhatsApp** sengaja dikosongkan karena tidak tercantum di situs lama. Isi dari menu Pengaturan.
-- **Dokumen, penghargaan, dan galeri** masih kosong. Unggah dari panel admin.
+- **Dokumen dan penghargaan** masih kosong. Situs lama memuat 19 dokumen SAKIP (LKjIP 2024 dan 2025, Renstra 2025-2029, Rencana Aksi, Cascading, Pohon Kinerja, Perjanjian Kinerja, SK IKU, SOP, laporan kinerja triwulan, dan lainnya). File PDF-nya tidak ikut disimpan di repositori; unggah dari menu Dokumen di panel admin dengan jenis "SAKIP".
+- **Galeri** baru berisi dua foto dari situs lama. Tambahkan dokumentasi kegiatan lain dari panel admin.
+- **Foto pejabat** belum ada; unggah dari menu Pimpinan.
 - **Hari libur nasional** belum dihitung dalam batas waktu 10 hari kerja (baru akhir pekan). Petugas perlu memperhatikannya saat cuti bersama.
 
 ## Struktur proyek

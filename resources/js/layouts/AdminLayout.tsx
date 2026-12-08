@@ -58,7 +58,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
                     onClick={() => setOpen(!open)}
                     aria-expanded={open}
                     aria-controls="admin-nav"
-                    className="inline-flex items-center gap-2 border border-white/30 px-3 py-1.5 text-sm"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/30 px-3 py-1.5 text-sm"
                 >
                     <Icon name={open ? 'close' : 'menu'} className="size-4" />
                     Menu
@@ -70,8 +70,17 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
                 className={`${open ? 'block' : 'hidden'} bg-ink text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col`}
             >
                 <div className="hidden border-b border-white/10 px-5 py-5 lg:block">
-                    <p className="text-xs font-semibold tracking-wider text-gold-soft uppercase">Panel admin</p>
-                    <p className="mt-1 leading-snug font-bold">{props.site.short_name}</p>
+                    <div className="flex items-center gap-3">
+                        <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-white">
+                            <img src="/images/logo-64.png" alt="" width={28} height={28} className="size-7" />
+                        </span>
+                        <span className="leading-tight">
+                            <span className="block text-xs font-semibold tracking-wider text-cyan uppercase">
+                                Panel admin
+                            </span>
+                            <span className="block font-bold">{props.site.short_name}</span>
+                        </span>
+                    </div>
                 </div>
                 <nav aria-label="Menu admin" className="flex-1 overflow-y-auto px-3 py-4">
                     {groups.map((group) => (
@@ -89,10 +98,10 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
                                             <Link
                                                 href={item.href}
                                                 aria-current={active ? 'page' : undefined}
-                                                className={`block border-l-[3px] px-3 py-2 text-[0.9375rem] ${
+                                                className={`block rounded-lg px-3 py-2 text-[0.9375rem] no-underline ${
                                                     active
-                                                        ? 'border-gold bg-white/10 font-semibold text-white'
-                                                        : 'border-transparent text-white/80 hover:bg-white/5 hover:text-white'
+                                                        ? 'bg-brand font-semibold text-white'
+                                                        : 'text-white/80 hover:bg-white/5 hover:text-white'
                                                 }`}
                                             >
                                                 {item.label}

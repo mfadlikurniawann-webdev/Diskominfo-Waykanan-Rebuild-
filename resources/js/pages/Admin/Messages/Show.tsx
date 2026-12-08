@@ -18,7 +18,7 @@ export default function MessageShow({ message }: { message: Message }) {
             </AdminHeader>
 
             <div className="grid gap-8 lg:grid-cols-[1fr_18rem]">
-                <article className="border border-line bg-surface p-6">
+                <article className="card p-6">
                     <p className="leading-relaxed whitespace-pre-line">{message.body}</p>
                 </article>
                 <dl className="space-y-4 text-sm">

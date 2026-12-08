@@ -24,7 +24,7 @@ export default function RequestShow({ request, statuses }: { request: Informatio
 
             {!closed && (
                 <p
-                    className={`mb-8 border-l-4 px-4 py-3 ${request.overdue ? 'border-danger bg-danger-tint text-danger' : 'border-gold bg-warn-tint'}`}
+                    className={`mb-8 rounded-lg border-l-4 px-4 py-3 ${request.overdue ? 'border-danger bg-danger-tint text-danger' : 'border-gold bg-warn-tint'}`}
                 >
                     {request.overdue ? 'Lewat batas waktu. ' : ''}
                     Batas jawaban: <strong>{formatDate(request.due_at)}</strong>.
@@ -37,9 +37,7 @@ export default function RequestShow({ request, statuses }: { request: Informatio
                         <h2 id="permintaan" className="text-lg font-bold">
                             Informasi yang diminta
                         </h2>
-                        <p className="mt-2 border border-line bg-surface p-4 leading-relaxed whitespace-pre-line">
-                            {request.details}
-                        </p>
+                        <p className="mt-2 card p-4 leading-relaxed whitespace-pre-line">{request.details}</p>
                         <h3 className="mt-5 font-semibold">Tujuan penggunaan</h3>
                         <p className="mt-1 leading-relaxed whitespace-pre-line">{request.purpose}</p>
                         <dl className="mt-5 grid gap-4 text-sm sm:grid-cols-2">
@@ -101,7 +99,7 @@ export default function RequestShow({ request, statuses }: { request: Informatio
 
                 <aside>
                     <h2 className="kicker">Pemohon</h2>
-                    <dl className="mt-3 space-y-4 border-t-4 border-ink bg-surface p-5 text-sm">
+                    <dl className="card mt-3 space-y-4 p-5 text-sm">
                         <Row term="Nama">{request.name}</Row>
                         <Row term="Email">
                             <a

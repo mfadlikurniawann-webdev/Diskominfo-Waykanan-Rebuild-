@@ -77,11 +77,9 @@ export default function Dashboard({ stats, messages, requests }: Props) {
                         </Link>
                     </div>
                     {requests.length === 0 ? (
-                        <p className="mt-3 border border-line bg-surface px-4 py-6 text-muted">
-                            Tidak ada permohonan yang menunggu.{' '}
-                        </p>
+                        <p className="mt-3 card px-4 py-6 text-muted">Tidak ada permohonan yang menunggu. </p>
                     ) : (
-                        <div className="mt-3 overflow-x-auto border border-line bg-surface">
+                        <div className="mt-3 card overflow-x-auto">
                             <table className="w-full text-left text-sm">
                                 <thead className="border-b border-line bg-paper text-muted">
                                     <tr>
@@ -140,11 +138,9 @@ export default function Dashboard({ stats, messages, requests }: Props) {
                         </Link>
                     </div>
                     {messages.length === 0 ? (
-                        <p className="mt-3 border border-line bg-surface px-4 py-6 text-muted">
-                            Semua pesan sudah dibaca.
-                        </p>
+                        <p className="mt-3 card px-4 py-6 text-muted">Semua pesan sudah dibaca.</p>
                     ) : (
-                        <ul className="mt-3 divide-y divide-line border border-line bg-surface">
+                        <ul className="mt-3 card divide-y divide-line-soft overflow-hidden">
                             {messages.map((message) => (
                                 <li key={message.id}>
                                     <Link

@@ -30,7 +30,7 @@ export default function DocumentsIndex({ documents, kinds, years, filters }: Pro
                     method="get"
                     transform={(data) => withoutEmpty(data)}
                     options={{ preserveScroll: true }}
-                    className="grid gap-4 border border-line bg-surface p-4 md:grid-cols-[1fr_14rem_9rem_auto] md:items-end md:p-5"
+                    className="grid gap-4 card p-4 md:grid-cols-[1fr_14rem_9rem_auto] md:items-end md:p-5"
                 >
                     <div>
                         <label htmlFor="q-dokumen" className="font-semibold">

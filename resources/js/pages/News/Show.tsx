@@ -28,16 +28,16 @@ export default function NewsShow({ post, related }: Props) {
     return (
         <>
             <article>
-                <header className="border-b border-line bg-surface">
+                <header>
                     <div className="container-page max-w-[46rem] py-8 md:py-12">
                         <nav aria-label="Lokasi halaman" className="mb-5 text-sm text-muted">
-                            <Link href="/" className="underline hover:text-ink">
+                            <Link href="/" className="hover:text-brand-dark hover:underline">
                                 Beranda
                             </Link>
                             <span className="mx-2 text-faint" aria-hidden="true">
                                 /
                             </span>
-                            <Link href="/berita" className="underline hover:text-ink">
+                            <Link href="/berita" className="hover:text-brand-dark hover:underline">
                                 Berita
                             </Link>
                             {post.category && (
@@ -47,16 +47,14 @@ export default function NewsShow({ post, related }: Props) {
                                     </span>
                                     <Link
                                         href={`/berita?kategori=${post.category.slug}`}
-                                        className="underline hover:text-ink"
+                                        className="hover:text-brand-dark hover:underline"
                                     >
                                         {post.category.name}
                                     </Link>
                                 </>
                             )}
                         </nav>
-                        <h1 className="font-serif text-[2rem] leading-[1.15] font-semibold tracking-tight text-balance md:text-[2.75rem]">
-                            {post.title}
-                        </h1>
+                        <h1 className="display text-[2.125rem] md:text-5xl">{post.title}</h1>
                         <p className="mt-5 text-lg leading-relaxed text-muted text-pretty">{post.summary}</p>
                         <dl className="mt-6 flex flex-wrap gap-x-6 gap-y-1 border-t border-line pt-4 text-sm text-muted">
                             <div className="flex gap-1.5">
@@ -82,7 +80,7 @@ export default function NewsShow({ post, related }: Props) {
                 <div className="container-page max-w-[46rem] py-10">
                     {post.cover_path && (
                         <figure className="mb-10 md:-mx-12">
-                            <img src={storageUrl(post.cover_path)} alt="" className="w-full border border-line" />
+                            <img src={storageUrl(post.cover_path)} alt="" className="w-full rounded-xl shadow-soft" />
                             {post.cover_caption && (
                                 <figcaption className="mt-2 text-sm text-muted">{post.cover_caption}</figcaption>
                             )}
@@ -101,12 +99,12 @@ export default function NewsShow({ post, related }: Props) {
             </article>
 
             {related.length > 0 && (
-                <section aria-labelledby="terkait" className="border-t border-line bg-surface">
-                    <div className="container-page max-w-[46rem] py-10">
-                        <h2 id="terkait" className="text-xl font-bold">
+                <section aria-labelledby="terkait">
+                    <div className="container-page py-10">
+                        <h2 id="terkait" className="display text-3xl">
                             Tulisan lain di {post.category?.name ?? 'kategori ini'}
                         </h2>
-                        <div className="mt-4">
+                        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                             {related.map((item) => (
                                 <NewsItem key={item.id} post={item} />
                             ))}

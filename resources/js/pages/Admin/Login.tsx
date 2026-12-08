@@ -8,11 +8,11 @@ export default function Login() {
 
     return (
         <div className="flex min-h-screen flex-col bg-paper">
-            <div className="tapis-band h-3" aria-hidden="true" />
             <main className="flex flex-1 items-start justify-center px-4 py-16 md:items-center">
                 <div className="w-full max-w-sm">
-                    <p className="kicker">Panel admin</p>
-                    <h1 className="mt-2 text-2xl font-bold tracking-tight">{site.short_name}</h1>
+                    <img src="/images/logo-192.png" alt="" width={56} height={56} className="size-14" />
+                    <p className="kicker mt-6">Panel admin</p>
+                    <h1 className="display mt-2 text-3xl">{site.short_name}</h1>
                     <p className="mt-1 text-muted">Masuk untuk mengelola isi situs.</p>
 
                     <Form
@@ -20,7 +20,7 @@ export default function Login() {
                         method="post"
                         transform={typed({ booleans: ['remember'] })}
                         resetOnError={['password']}
-                        className="mt-8 space-y-5 border-t-4 border-ink bg-surface p-6"
+                        className="card mt-8 space-y-5 p-6"
                     >
                         {({ processing }) => (
                             <>

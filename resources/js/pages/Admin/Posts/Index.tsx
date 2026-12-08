@@ -52,7 +52,7 @@ export default function PostsIndex({ posts, filters }: Props) {
                                     <Link
                                         href={href}
                                         aria-current={active ? 'page' : undefined}
-                                        className={`-mb-px block border-b-[3px] px-3 py-1.5 text-sm ${active ? 'border-gold font-semibold' : 'border-transparent text-muted hover:text-ink'}`}
+                                        className={`-mb-px block border-b-[3px] px-3 py-1.5 text-sm ${active ? 'border-brand font-semibold text-brand-dark' : 'border-transparent text-muted hover:text-ink'}`}
                                     >
                                         {tab.label}
                                     </Link>

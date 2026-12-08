@@ -20,6 +20,16 @@ const paths = {
     trash: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
     logout: 'M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11',
     eye: 'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+    chat: 'M4 5h16v11H9l-5 4z',
+    building: 'M4 21V6l8-3 8 3v15M2 21h20M10 21v-4h4v4M8 9h.01M12 9h.01M16 9h.01M8 13h.01M12 13h.01M16 13h.01',
+    chart: 'M5 20V11M11 20V5M17 20v-6M3 20h18',
+    image: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9.5h.01',
+    shield: 'M12 3 4 6v6c0 4.6 3.4 8 8 9 4.6-1 8-4.4 8-9V6zM9 12l2 2 4-4',
+    users: 'M15 20v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M8.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM22 20v-1a4 4 0 0 0-3-3.8M15.5 4.2a3.5 3.5 0 0 1 0 6.6',
+    megaphone: 'M3 10.5v3a1 1 0 0 0 1 1h3l7 4.5v-14L7 9.5H4a1 1 0 0 0-1 1zM18 9a4 4 0 0 1 0 6M7 14.5l1.2 5.5H11',
+    ticket: 'M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM14 7v10',
+    calendar: 'M4 6h16v15H4zM4 10h16M8 3v4M16 3v4',
+    award: 'M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.5 14 7 22l5-3 5 3-1.5-8',
 } as const;
 
 export type IconName = keyof typeof paths;

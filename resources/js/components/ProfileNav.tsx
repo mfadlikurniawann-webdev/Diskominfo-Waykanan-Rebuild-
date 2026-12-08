@@ -13,9 +13,9 @@ export default function ProfileNav() {
     const { url } = usePage();
 
     return (
-        <nav aria-label="Profil dinas" className="lg:sticky lg:top-6">
-            <p className="kicker mb-3">Profil</p>
-            <ul className="border-l border-line">
+        <nav aria-label="Profil dinas" className="lg:sticky lg:top-24">
+            <p className="kicker mb-3 px-3">Profil</p>
+            <ul className="card space-y-0.5 p-2">
                 {profileLinks.map((link) => {
                     const active = url.startsWith(link.href);
                     return (
@@ -23,10 +23,10 @@ export default function ProfileNav() {
                             <Link
                                 href={link.href}
                                 aria-current={active ? 'page' : undefined}
-                                className={`-ml-px block border-l-[3px] py-2 pl-4 text-[0.9375rem] ${
+                                className={`block rounded-lg px-3.5 py-2.5 text-[0.9375rem] no-underline ${
                                     active
-                                        ? 'border-gold font-semibold text-ink'
-                                        : 'border-transparent text-muted hover:text-ink hover:underline'
+                                        ? 'bg-brand-tint font-semibold text-brand-dark'
+                                        : 'text-muted hover:bg-paper hover:text-ink'
                                 }`}
                             >
                                 {link.label}

@@ -15,12 +15,16 @@ export default function PageHeader({
     children?: ReactNode;
 }) {
     return (
-        <header className="border-b border-line bg-surface">
-            <div className="container-page py-8 md:py-12">
-                <nav aria-label="Lokasi halaman" className="mb-4 text-sm text-muted">
+        <header className="relative overflow-x-clip">
+            <div
+                aria-hidden="true"
+                className="absolute -top-40 -right-32 -z-10 size-[20rem] rounded-full bg-cyan/10 blur-3xl md:size-[30rem]"
+            />
+            <div className="container-page pt-6 pb-10 md:pt-10 md:pb-12">
+                <nav aria-label="Lokasi halaman" className="mb-6 text-sm text-muted">
                     <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
                         <li>
-                            <Link href="/" className="underline hover:text-ink">
+                            <Link href="/" className="hover:text-brand-dark hover:underline">
                                 Beranda
                             </Link>
                         </li>
@@ -30,20 +34,20 @@ export default function PageHeader({
                                     /
                                 </span>
                                 {crumb.href ? (
-                                    <Link href={crumb.href} className="underline hover:text-ink">
+                                    <Link href={crumb.href} className="hover:text-brand-dark hover:underline">
                                         {crumb.label}
                                     </Link>
                                 ) : (
-                                    <span aria-current="page">{crumb.label}</span>
+                                    <span aria-current="page" className="font-semibold text-ink">
+                                        {crumb.label}
+                                    </span>
                                 )}
                             </li>
                         ))}
                     </ol>
                 </nav>
-                <h1 className="max-w-3xl text-3xl font-bold tracking-tight text-balance md:text-[2.5rem] md:leading-[1.1]">
-                    {title}
-                </h1>
-                {lead && <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted text-pretty">{lead}</p>}
+                <h1 className="display max-w-4xl text-[2.25rem] md:text-[3.25rem]">{title}</h1>
+                {lead && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted text-pretty">{lead}</p>}
                 {children}
             </div>
         </header>

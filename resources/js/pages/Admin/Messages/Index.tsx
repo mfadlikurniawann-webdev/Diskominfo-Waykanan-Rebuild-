@@ -13,7 +13,7 @@ export default function MessagesIndex({ messages }: { messages: Paginator<Messag
             {messages.data.length === 0 ? (
                 <EmptyState title="Belum ada pesan" />
             ) : (
-                <ul className="divide-y divide-line border border-line bg-surface">
+                <ul className="card divide-y divide-line-soft overflow-hidden">
                     {messages.data.map((message) => {
                         const unread = !message.read_at;
                         return (

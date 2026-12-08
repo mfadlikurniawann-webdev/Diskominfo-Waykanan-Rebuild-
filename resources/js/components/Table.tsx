@@ -8,7 +8,7 @@ export default function Table({
     children: ReactNode;
 }) {
     return (
-        <div className="overflow-x-auto border border-line bg-surface">
+        <div className="card overflow-x-auto">
             <table className="w-full text-left text-sm">
                 <thead className="border-b border-line bg-paper text-muted">
                     <tr>

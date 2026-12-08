@@ -29,11 +29,7 @@ export default function RequestStatus({ lookup, result, searched }: Props) {
             />
 
             <div className="container-page grid gap-12 py-10 lg:grid-cols-[22rem_1fr] lg:gap-16">
-                <Form
-                    action="/ppid/status"
-                    method="get"
-                    className="space-y-5 self-start border border-line bg-surface p-5"
-                >
+                <Form action="/ppid/status" method="get" className="space-y-5 self-start card p-5">
                     <div>
                         <label htmlFor="tiket" className="font-semibold">
                             Nomor tiket
@@ -106,7 +102,7 @@ function StatusResult({ result }: { result: Result }) {
     ];
 
     return (
-        <section aria-labelledby="hasil" className="border-t-4 border-ink bg-surface p-5 md:p-6">
+        <section aria-labelledby="hasil" className="card p-5 md:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 id="hasil" className="tabular font-mono text-xl font-bold tracking-wide">
                     {result.ticket}

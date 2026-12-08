@@ -54,7 +54,7 @@ export default function NewsIndex({ posts, categories, filters }: Props) {
                     )}
 
                     {posts.data.length > 0 ? (
-                        <div className="border-b border-line">
+                        <div className="grid gap-5 sm:grid-cols-2">
                             {posts.data.map((post) => (
                                 <NewsItem key={post.id} post={post} headingLevel="h2" />
                             ))}
@@ -85,17 +85,17 @@ export default function NewsIndex({ posts, categories, filters }: Props) {
                                 name="q"
                                 type="search"
                                 defaultValue={filters.q ?? ''}
-                                className="field-input"
+                                className="field-input rounded-full"
                             />
-                            <button type="submit" className="btn btn-secondary px-3" aria-label="Cari">
+                            <button type="submit" className="btn btn-primary px-3.5" aria-label="Cari">
                                 <Icon name="search" className="size-4" />
                             </button>
                         </div>
                     </Form>
 
                     <nav aria-label="Kategori berita">
-                        <p className="kicker mb-3">Kategori</p>
-                        <ul className="border-l border-line">
+                        <p className="kicker mb-3 px-3">Kategori</p>
+                        <ul className="card space-y-0.5 p-2">
                             <li>
                                 <CategoryLink href={query()} active={!filters.kategori} label="Semua kategori" />
                             </li>
@@ -129,7 +129,7 @@ function CategoryLink({ href, active, label }: { href: string; active: boolean; 
         <Link
             href={href}
             aria-current={active ? 'page' : undefined}
-            className={`-ml-px block border-l-[3px] py-1.5 pl-4 ${active ? 'border-gold font-semibold' : 'border-transparent text-muted hover:text-ink hover:underline'}`}
+            className={`block rounded-lg px-3.5 py-2 no-underline ${active ? 'bg-brand-tint font-semibold text-brand-dark' : 'text-muted hover:bg-paper hover:text-ink'}`}
         >
             {label}
         </Link>
